@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Gastón Moscarella · Portfolio</title>
+<meta name="description" content="Portfolio de Gastón Moscarella, estudiante de Arquitectura en FADU-UBA: proyectos, planos, renders y CV.">
+<meta property="og:title" content="Gastón Moscarella · Portfolio de Arquitectura">
+<meta property="og:description" content="Proyectos, planos y renders. Estudiante de Arquitectura en FADU-UBA.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, elegant, exact — a presentation set from a small studio
+   IDEA: the site is a stack of landscape boards (láminas) laid on a grey table
+   PICTURE: a line drawing traced from the Escuela render, sitting over a deep slate-blue strip
+   COLOUR and TYPE: table #e9e9e6, boards #f7f7f5, ink #1d2430, slate-blue #2a3850 as the single block, faint numerals; Inconsolata, wide caps for titles
+   LAYOUT: one board per idea, three slim columns split by hairlines, images kept modest */
+:root{color-scheme:light dark;
+--table:light-dark(#e9e9e6,#0f1218);--sheet:light-dark(#f7f7f5,#171b23);--ink:light-dark(#1d2430,#e3e6ec);--mute:light-dark(#6b7280,#9097a3);
+--hair:light-dark(#cfd2d8,#2c323d);--num:light-dark(#dcdee2,#252b36);--slate:light-dark(#2a3850,#2f3f5c);--slate2:light-dark(#3d4d68,#4a5d80);--soft:light-dark(#8b97ad,#8b97ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--table);color:var(--ink);font:16px/1.6 "Inconsolata",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;font-stretch:125%;line-height:1.05;text-wrap:balance}
+p{margin:0 0 .9em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--slate2);outline-offset:3px}
+.desk{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px) 72px;display:grid;gap:clamp(28px,4vw,56px)}
+.board{position:relative;background:var(--sheet);box-shadow:0 1px 2px rgba(20,24,32,.06),0 18px 40px -18px rgba(20,24,32,.28);padding:clamp(24px,4.2vw,60px);overflow:hidden}
+.bt{font-size:clamp(17px,1.7vw,21px);letter-spacing:.06em;text-transform:uppercase}
+.no{position:absolute;top:clamp(14px,2.4vw,34px);right:clamp(20px,3.6vw,52px);font-size:clamp(54px,7vw,92px);font-weight:300;font-stretch:100%;color:var(--num);line-height:1;pointer-events:none}
+.sm{font-size:14px;color:var(--mute)}
+.rule{border-left:1px solid var(--hair);padding-left:clamp(16px,2.2vw,32px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{max-width:1200px;margin:0 auto;padding:22px max(4vw,14px);display:flex;align-items:center;gap:18px}
+.bar .me{margin-right:auto;font-weight:700;font-stretch:125%;letter-spacing:.06em;font-size:15px;background:none;border:0;padding:6px 0}
+.bar nav{display:flex;gap:2px}
+.bar nav button{background:none;border:0;padding:10px 12px;font-size:15px;color:var(--mute)}
+.bar nav button:hover{color:var(--ink)}
+.lang{display:flex;gap:2px;border:1px solid var(--hair);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;border-radius:999px;min-width:42px;min-height:34px;font-size:14px;font-weight:700;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--slate);color:#f2f4f8}
+@media(max-width:700px){.bar nav{display:none}}
+</style>
+<header class="bar">
+  <button class="me" data-go="inicio">GASTÓN MOSCARELLA</button>
+  <nav aria-label="Secciones"><button data-go="p-escuela" data-i="nav_proj">Proyectos</button><button data-go="sobre" data-i="nav_about">Sobre mí</button></nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main class="desk">
+
+<style>
+.cov{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);min-height:min(70vh,600px)}
+.cov .l{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-top:4px}
+.cov h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:.01em;text-transform:uppercase;line-height:.98}
+.cov .tag{max-width:36ch;color:var(--mute);margin-top:22px}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.lk{background:none;border:0;padding:8px 0;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--ink);text-decoration:none}
+.lk:hover{color:var(--slate2);border-color:var(--slate2)}
+.art{position:relative;min-height:320px}
+.art .strip{position:absolute;top:calc(-1 * clamp(24px,4.2vw,60px));bottom:calc(-1 * clamp(24px,4.2vw,60px));left:24%;width:34%;background:var(--slate)}
+.art img{position:absolute;inset:auto 0 8% 0;width:100%;height:auto;display:block}
+.art .ink{opacity:0;animation:in 1.6s .2s ease forwards}
+.art .wht{clip-path:inset(0 42% 0 24%);opacity:0;animation:in 1.6s .2s ease forwards}
+@keyframes in{to{opacity:1}}
+.art .cap{position:absolute;right:0;bottom:0;font-size:13px;color:var(--mute)}
+.prog{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 24px;align-items:center;border-top:1px solid var(--hair);padding-top:20px;margin-top:8px}
+.prog .k{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.prog .v{font-weight:700;font-stretch:125%;font-size:17px}
+.trk{position:relative;height:3px;background:var(--hair);border-radius:3px}
+.fil{position:absolute;inset:0 auto 0 0;width:0;background:var(--slate);border-radius:3px;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.fil::after{content:"";position:absolute;right:-5px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--sheet);border:2px solid var(--slate)}
+.tk{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+.pc{text-align:right}.pc .v{font-size:26px}
+@media(max-width:820px){.cov{grid-template-columns:minmax(0,1fr);min-height:0}.art{min-height:0;aspect-ratio:16/10}.art .strip{top:0;bottom:0}}
+@media(max-width:520px){.prog{grid-template-columns:minmax(0,1fr) auto}.prog .tb{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="board" id="inicio">
+  <div class="cov">
+    <div class="l">
+      <div>
+        <div class="sm" style="letter-spacing:.06em" data-i="kick">PORTFOLIO — 2026</div>
+        <h1 style="margin-top:18px">Gastón<br>Moscarella</h1>
+        <p class="tag" data-i="tag">Estudiante de Arquitectura en FADU — UBA. Dibujo, modelo y renderizo espacios pensados para que la gente quiera quedarse.</p>
+      </div>
+      <div class="links"><button class="lk" data-go="p-escuela" data-i="see">Proyectos</button><button class="lk" data-cv="open" data-i="cv">Ver CV</button><button class="lk" data-cv="dl" data-i="cv_dl">Descargar CV</button></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="strip"></div>
+      <img class="ink" src="img/linea.png" alt="">
+      <img class="wht" src="img/linea-w.png" alt="">
+      <span class="cap" data-i="art_cap">Escuela Técnica — patio de acceso</span>
+    </div>
+    <div class="prog">
+      <div><div class="k" data-i="now">Cursando</div><div class="v" id="yrNow">—</div></div>
+      <div class="tb"><div class="trk" role="img" id="trk"><div class="fil" id="fil"></div></div><div class="tk"><span>0</span><span data-i="car">Avance de carrera</span><span>100</span></div></div>
+      <div class="pc"><div class="v" id="pc">–%</div><div class="k" id="pcs"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pj{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);margin-top:clamp(24px,3.4vw,44px)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin:0 0 20px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.lede{font-size:16px;line-height:1.55}
+.fig{margin:0}
+.fig img{width:100%;display:block;cursor:zoom-in;aspect-ratio:4/3;object-fit:cover;background:var(--table)}
+.fig figcaption{font-size:13px;color:var(--mute);padding-top:8px;display:flex;justify-content:space-between;gap:10px}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:k}
+.ideas li{counter-increment:k;font-size:14px;color:var(--mute);line-height:1.5}
+.ideas b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.ideas b::before{content:"0" counter(k) "  ";color:var(--soft);white-space:pre}
+.mini{margin-top:20px}
+.mini img{aspect-ratio:3/2}
+@media(max-width:900px){.pj{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pj .c2{grid-column:1/-1;order:-1}.rule.c3{border-left:0;padding-left:0}}
+@media(max-width:600px){.pj{grid-template-columns:minmax(0,1fr)}.pj .rule{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:18px}}
+</style>
+<section class="board" id="p-escuela"><span class="no">01</span><h2 class="bt" data-i="e_t">Escuela Técnica</h2><div id="escuela"></div></section>
+
+<style>
+.det{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:0;margin:clamp(24px,3.4vw,44px) calc(-1 * clamp(24px,4.2vw,60px)) calc(-1 * clamp(24px,4.2vw,60px))}
+.det>div{padding:clamp(20px,3vw,40px)}
+.det .mid{background:var(--slate);color:#e8ecf4;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.det .mid img{width:100%;display:block;background:#fff;cursor:zoom-in}
+.det .mid .sm{color:#b7c1d4}
+.pl{display:grid;gap:16px}
+.pl figure{margin:0;cursor:zoom-in}
+.pl img{width:100%;aspect-ratio:1.22;object-fit:cover;display:block;background:#fff;border:1px solid var(--hair);transition:filter .3s}
+.pl figure:hover img{filter:contrast(1.08)}
+.pl figcaption{font-size:13px;color:var(--mute);padding-top:6px}
+.det .txt{display:flex;flex-direction:column;justify-content:center;font-size:14px;color:var(--mute)}
+.det .txt b{color:var(--ink);font-size:15px;display:block;margin-bottom:6px}
+@media(max-width:820px){.det{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.pl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="board"><span class="no">02</span><h2 class="bt" data-i="d_t">Escuela Técnica — documentación</h2>
+  <div class="det">
+    <div class="txt"><b data-i="d_h">Del plano al volumen</b><span data-i="d_p">La planta se ordena en bandas: aulas y talleres a los lados, circulaciones en el medio y patios que se intercalan. La axonometría muestra cómo esa grilla se vuelve un conjunto de cajas blancas entre árboles.</span><span class="sm" style="margin-top:14px" data-i="zoom">Tocá un dibujo para ampliarlo.</span></div>
+    <div class="mid"><img id="axo" src="img/escuela-axo1.jpg" alt="Axonometría"><span class="sm" data-i="axo">Axonometría del conjunto</span></div>
+    <div><div class="pl" id="plans"></div></div>
+  </div>
+</section>
+
+<style>
+.val{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:clamp(24px,3.4vw,44px);align-items:center}
+.vimg{position:relative;padding:clamp(18px,3vw,36px) 0 clamp(18px,3vw,36px) clamp(18px,3vw,36px)}
+.vimg::before{content:"";position:absolute;inset:0 32% 0 0;background:var(--slate)}
+.vimg img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 58%;display:block;cursor:zoom-in;max-height:520px}
+.vtx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,32px)}
+.vtx .full{grid-column:1/-1}
+.soon{font-size:13px;color:var(--mute);border-top:1px dashed var(--hair);padding-top:12px;margin-top:4px}
+@media(max-width:820px){.val{grid-template-columns:minmax(0,1fr)}.vimg img{max-height:none;aspect-ratio:4/3}}
+@media(max-width:520px){.vtx{grid-template-columns:minmax(0,1fr)}.vtx .rule{border-left:0;padding-left:0}}
+</style>
+<section class="board" id="p-valeria"><span class="no">03</span><h2 class="bt" data-i="v_t">Casa en el bosque</h2><div id="valeria"></div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) auto;gap:clamp(24px,4vw,56px);margin-top:clamp(24px,3.4vw,44px);align-items:stretch}
+.abp{background:var(--slate);padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;margin:0 0 calc(-1 * clamp(24px,4.2vw,60px));min-height:100%}
+.abp img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:grayscale(.15)}
+.abp span{color:#c9d2e2;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.abt{align-self:center}
+.abt .big{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.abt .likes{font-size:14px;color:var(--mute);margin-top:18px}
+.ct{display:flex;gap:18px;align-items:stretch}
+.ct ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;font-size:14px}
+.ct a{text-decoration:none;border-bottom:1px solid var(--hair)}.ct a:hover{border-color:var(--ink)}
+.vt{writing-mode:vertical-rl;letter-spacing:.14em;font-weight:700;font-size:14px;color:var(--mute);align-self:flex-end}
+@media(max-width:880px){.ab{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.ct{grid-column:1/-1}.vt{display:none}}
+@media(max-width:560px){.ab{grid-template-columns:minmax(0,1fr)}.abp{margin:0;max-width:300px}}
+</style>
+<section class="board" id="sobre"><span class="no">04</span><h2 class="bt" data-i="ab_t">Sobre mí</h2>
+  <div class="ab">
+    <div class="abp"><img src="img/gaston.jpg" alt="Gastón Moscarella"><span data-i="ab_role">Estudiante de Arquitectura</span></div>
+    <div class="abt rule">
+      <p class="big" data-i="ab_1">Hola, soy Gastón. Estudio Arquitectura y hace años que trabajo dibujando, modelando y presentando proyectos reales.</p>
+      <p style="color:var(--mute);font-size:15px" data-i="ab_2">Soy de los que revisan cada cota dos veces. Me entusiasman el diseño residencial, los interiores y la arquitectura pública, y busco un equipo donde aprender rápido y sumar desde el primer día.</p>
+      <div class="links" style="margin-top:22px"><button class="lk" data-cv="open" data-i="cv">Ver CV</button><button class="lk" data-cv="dl" data-i="cv_dl">Descargar CV</button></div>
+    </div>
+    <div class="ct">
+      <ul>
+        <li><a href="mailto:gmoscarella315@gmail.com">gmoscarella315@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/gaston-moscarella" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.instagram.com/arqmosca/" target="_blank" rel="noopener">@arqmosca ↗</a></li>
+      </ul>
+      <span class="vt" data-i="contact">CONTACTO</span>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="sm" style="text-align:center;padding:0 0 36px">© 2026 Gastón Moscarella · Buenos Aires</footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,18,26,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.on{display:flex}
+.lb .box{max-width:100%;max-height:100%;overflow:auto;display:flex;justify-content:center}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;background:#fff;display:block}
+.lb.cvm img{max-height:none;width:min(860px,100%)}
+.lb .x,.lb .pv,.lb .nx{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:20px;z-index:2}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:calc(50% - 24px)}.lb .nx{right:12px;top:calc(50% - 24px)}
+.lb .cp{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#c9d2e2;font-size:14px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen">
+  <button class="x" aria-label="Cerrar">✕</button><button class="pv" aria-label="Anterior">‹</button><button class="nx" aria-label="Siguiente">›</button>
+  <div class="box"><img id="lbImg" alt=""></div><div class="cp" id="lbCap"></div>
+</div>
+
+<script>
+{
+const T={
+es:{nav_proj:"Proyectos",nav_about:"Sobre mí",kick:"PORTFOLIO — 2026",tag:"Estudiante de Arquitectura en FADU — UBA. Dibujo, modelo y renderizo espacios pensados para que la gente quiera quedarse.",see:"Proyectos",cv:"Ver CV",cv_dl:"Descargar CV",art_cap:"Escuela Técnica — patio de acceso",now:"Cursando",car:"Avance de carrera",
+yr:n=>`${n}° año`,done:"Carrera completa",pcs:(a,t)=>`${a} / ${t} materias`,
+e_t:"Escuela Técnica",d_t:"Escuela Técnica — documentación",d_h:"Del plano al volumen",d_p:"La planta se ordena en bandas: aulas y talleres a los lados, circulaciones en el medio y patios que se intercalan. La axonometría muestra cómo esa grilla se vuelve un conjunto de cajas blancas entre árboles.",zoom:"Tocá un dibujo para ampliarlo.",axo:"Axonometría del conjunto",
+v_t:"Casa en el bosque",ab_t:"Sobre mí",ab_role:"Estudiante de Arquitectura",ab_1:"Hola, soy Gastón. Estudio Arquitectura y hace años que trabajo dibujando, modelando y presentando proyectos reales.",ab_2:"Soy de los que revisan cada cota dos veces. Me entusiasman el diseño residencial, los interiores y la arquitectura pública, y busco un equipo donde aprender rápido y sumar desde el primer día.",contact:"CONTACTO",
+m:{where:"Lugar",course:"Materia",year:"Año",prog:"Programa"}},
+en:{nav_proj:"Projects",nav_about:"About",kick:"PORTFOLIO — 2026",tag:"Architecture student at FADU — University of Buenos Aires. I draw, model and render spaces designed to make people want to stay.",see:"Projects",cv:"View CV",cv_dl:"Download CV",art_cap:"Technical School — entrance courtyard",now:"Currently in",car:"Degree progress",
+yr:n=>["","1st","2nd","3rd","4th","5th"][n]+" year",done:"Degree complete",pcs:(a,t)=>`${a} / ${t} courses`,
+e_t:"Technical School",d_t:"Technical School — drawings",d_h:"From plan to volume",d_p:"The plan is organised in bands: classrooms and workshops on the sides, circulation in the middle and courtyards in between. The axonometric shows how that grid becomes a set of white boxes among trees.",zoom:"Tap a drawing to enlarge it.",axo:"Axonometric view",
+v_t:"House in the woods",ab_t:"About me",ab_role:"Architecture student",ab_1:"Hi, I'm Gastón. I study Architecture, and for years I've worked drawing, modelling and presenting real projects.",ab_2:"I'm the kind who checks every dimension twice. I love residential design, interiors and public architecture, and I'm looking for a team where I can learn fast and contribute from day one.",contact:"CONTACT",
+m:{where:"Place",course:"Course",year:"Year",prog:"Brief"}}};
+
+const E={
+ meta:{es:[["where","Villa Ortúzar, CABA"],["year","2025"],["course","Arquitectura II — Taller González Montaner"],["prog","6 aulas, 6 talleres, 2 laboratorios, SUM"]],
+       en:[["where","Villa Ortúzar, Buenos Aires"],["year","2025"],["course","Architecture II — González Montaner studio"],["prog","6 classrooms, 6 workshops, 2 labs, hall"]]},
+ lede:{es:"Una escuela que mira hacia adentro. El edificio se organiza alrededor de patios para que la ciudad quede del otro lado del muro y adentro todo se sienta tranquilo.",
+       en:"A school that looks inward. The building is organised around courtyards so the city stays on the other side of the wall and everything inside feels calm."},
+ main:["escuela-8",{es:"Galería cubierta",en:"Covered gallery"}],
+ mini:["escuela-3",{es:"Circulación con parasoles",en:"Corridor with vertical fins"}],
+ ideas:{es:[["Cada aula, su patio","Todas las aulas abren a un patio propio, y entre ellas hay jardines compartidos."],["Recorridos que se cruzan","Dos circulaciones largas atravesadas por otras cortas: siempre hay una vista hacia otro lugar."],["Blanco afuera, piso adentro","Volúmenes blancos y calmos; adentro, el cambio de solado separa los sectores sin sumar paredes."]],
+        en:[["A courtyard for every classroom","Each classroom opens onto its own courtyard, with shared gardens in between."],["Paths that cross","Two long circulation spines crossed by short ones: there is always a view somewhere else."],["White outside, floors inside","Calm white volumes; inside, changes in flooring separate areas without adding walls."]]},
+ plans:[["escuela-planta",{es:"Planta general",en:"Ground floor plan"}],["escuela-cortes",{es:"Cortes y vistas · 1:125",en:"Sections and elevations · 1:125"}]]};
+const V={
+ meta:{es:[["where","Valeria del Mar, Buenos Aires"],["year","2026"],["prog","Ampliación: dormitorio y galería"]],en:[["where","Valeria del Mar, Buenos Aires"],["year","2026"],["prog","Extension: bedroom and gallery"]]},
+ lede:{es:"Ampliar una casa sin perder lo mejor que tiene: los árboles. La idea fue crecer hacia el jardín y que, desde adentro, se sienta el bosque.",en:"Extending a house without losing its best feature: the trees. The idea was to grow towards the garden and bring the woods inside."},
+ img:["valeria-ra",{es:"Vista desde el jardín",en:"View from the garden"}],
+ ideas:{es:[["Un cuarto para las visitas","Dormitorio nuevo sobre el semicubierto, abierto al jardín, con luz natural y ventilación cruzada."],["Una galería para quedarse","Parrilla, comedor y un rincón de estar bajo el mismo techo, todos mirando al verde."]],
+        en:[["A room for guests","A new bedroom over the rear porch, opening onto the garden, with daylight and cross ventilation."],["A gallery to linger in","Grill, dining and a quiet lounge under one roof, all facing the greenery."]]},
+ soon:{es:"Más imágenes y planos de este proyecto, pronto.",en:"More images and drawings for this project, soon."}};
+
+let L="es";
+try{const s=localStorage.getItem("lang");if(s==="en"||s==="es")L=s}catch(e){}
+if(location.hash==="#en")L="en";if(location.hash==="#es")L="es";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let G=[];
+const gi=(f,c)=>{G.push({src:"img/"+f+".jpg",cap:c});return G.length-1};
+const meta=m=>`<dl class="meta">${m.map(([k,v])=>`<dt>${T[L].m[k]}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+const ideas=a=>`<ol class="ideas">${a.map(([h,x])=>`<li><b>${esc(h)}</b>${esc(x)}</li>`).join("")}</ol>`;
+
+function render(){
+  G=[];const t=T[L];
+  const m=gi(E.main[0],E.main[1][L]),n=gi(E.mini[0],E.mini[1][L]);
+  document.getElementById("escuela").innerHTML=`<div class="pj">
+    <div class="c1">${meta(E.meta[L])}<p class="lede">${esc(E.lede[L])}</p></div>
+    <div class="c2 rule"><figure class="fig"><img src="img/${E.main[0]}.jpg" alt="${esc(E.main[1][L])}" data-g="${m}"><figcaption><span>${esc(E.main[1][L])}</span><span>D5 Render</span></figcaption></figure></div>
+    <div class="c3 rule">${ideas(E.ideas[L])}<figure class="fig mini"><img loading="lazy" src="img/${E.mini[0]}.jpg" alt="${esc(E.mini[1][L])}" data-g="${n}"><figcaption>${esc(E.mini[1][L])}</figcaption></figure></div></div>`;
+  const a=gi("escuela-axo1",t.axo);document.getElementById("axo").dataset.g=a;
+  document.getElementById("plans").innerHTML=E.plans.map(([f,c])=>`<figure data-g="${gi(f,c[L])}"><img loading="lazy" src="img/${f}.jpg" alt="${esc(c[L])}"><figcaption>${esc(c[L])}</figcaption></figure>`).join("");
+  const v=gi(V.img[0],V.img[1][L]);
+  document.getElementById("valeria").innerHTML=`<div class="val">
+    <div class="vimg"><img loading="lazy" src="img/${V.img[0]}.jpg" alt="${esc(V.img[1][L])}" data-g="${v}"></div>
+    <div class="vtx"><div class="full">${meta(V.meta[L])}<p class="lede">${esc(V.lede[L])}</p></div>
+      ${V.ideas[L].map(([h,x],i)=>`<div class="${i?"rule":""}"><ol class="ideas" style="counter-reset:k ${i}"><li><b>${esc(h)}</b>${esc(x)}</li></ol></div>`).join("")}
+      <div class="full soon">${esc(V.soon[L])}</div></div></div>`;
+}
+
+let M=null;
+function career(){
+  if(!M)return;const t=T[L],list=M.materias,tot=list.length,ok=list.filter(m=>m.estado==="APROBADO").length,pc=Math.round(ok/tot*100);
+  let cur=null;
+  for(const y of ["1","2","3","4","5"]){const g=list.filter(m=>m.anio===y),miss=g.filter(m=>m.estado!=="APROBADO").length;if(miss>2){cur=+y;break}}
+  document.getElementById("yrNow").textContent=cur?t.yr(cur):t.done;
+  document.getElementById("pc").textContent=pc+"%";
+  document.getElementById("pcs").textContent=t.pcs(ok,tot);
+  document.getElementById("trk").setAttribute("aria-label",pc+"%");
+  setTimeout(()=>{document.getElementById("fil").style.width=pc+"%"},60);
+}
+
+function setLang(l){
+  L=l;document.documentElement.lang=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+  render();career();
+}
+
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap");let cur=0;
+function openLb(i){lb.classList.remove("cvm");cur=(i+G.length)%G.length;lbImg.src=G[cur].src;lbCap.textContent=G[cur].cap;lb.querySelector(".pv").hidden=lb.querySelector(".nx").hidden=false;lb.classList.add("on");lb.querySelector(".x").focus()}
+function openCv(){lb.classList.add("cvm");lbImg.src=L==="en"?"img/cv-en.jpg":"img/cv.jpg";lbCap.textContent="";lb.querySelector(".pv").hidden=lb.querySelector(".nx").hidden=true;lb.classList.add("on");lb.querySelector(".x").focus()}
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".x"))lb.classList.remove("on");else if(e.target.closest(".pv"))openLb(cur-1);else if(e.target.closest(".nx"))openLb(cur+1)});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(!lb.classList.contains("cvm")){if(e.key==="ArrowRight")openLb(cur+1);if(e.key==="ArrowLeft")openLb(cur-1)}});
+
+let dl=null;
+async function downloadCv(){const f=L==="en"?"CV-Gaston-Moscarella-EN.pdf":"CV-Gaston-Moscarella.pdf",n=L==="en"?"CV - Gaston Moscarella (EN).pdf":"CV - Gaston Moscarella.pdf";
+  try{if(dl){const r=await fetch(f);await dl.save({filename:n,data:await r.blob()});return}}catch(e){}
+  try{const a=document.createElement("a");a.href=f;a.download=n;document.body.appendChild(a);a.click();a.remove();return}catch(e){}openCv()}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");if(g){openLb(+g.dataset.g);return}
+  const go=e.target.closest("[data-go]");if(go){document.getElementById(go.dataset.go).scrollIntoView();return}
+  const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);return}
+  const cv=e.target.closest("[data-cv]");if(cv){cv.dataset.cv==="dl"?downloadCv():openCv()}
+});
+
+setLang(L);
+fetch("materias.json").then(r=>r.json()).then(j=>{M=j;career()}).catch(()=>{});
+if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dl=d}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
