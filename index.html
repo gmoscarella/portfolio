@@ -11,7 +11,10 @@
 <meta property="og:description" content="Proyectos, planos y renders. Estudiante de Arquitectura en FADU-UBA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gaston-moscarella.vercel.app/">
-<meta property="og:image" content="https://gaston-moscarella.vercel.app/img/escuela-8.jpg">
+<meta property="og:image" content="https://gaston-moscarella.vercel.app/assets/og-casa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gaston-moscarella.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +160,7 @@ const I={
 Object.assign(T.es,{n_home:"Inicio",chip:"Estudiante de Arquitectura · FADU-UBA",hi:"Hola, soy",say:"Diseño",rot:["locales comerciales","viviendas unifamiliares y multifamiliares","espacios públicos","interiores","renders que cuentan"],
  tag:"Estudio Arquitectura en la FADU y hace siete años diseño locales comerciales. Dibujo, modelo y renderizo espacios pensados para que la gente quiera quedarse.",
  see_all:"Ver proyectos",meet:"Conoceme",mq_t:"Lo último en el tablero",mq_h:"Pasá el mouse para pausar · click para abrir",
- p_h:"Proyectos <em>elegidos</em>",p_sub:"3 proyectos · 2025 — 2026",ab_h:"Prolijo, ordenado y <em>curioso</em>.",open:"Ver",back:"Todos los proyectos",prev:"← Anterior",next:"Siguiente →",
+ p_h:"Proyectos <em>elegidos</em>",p_sub:"3 proyectos · 2025 — 2026",ab_h:"Prolijo, ordenado y <em>meticuloso</em>.",open:"Ver",back:"Todos los proyectos",prev:"← Anterior",next:"Siguiente →",
  c_sub:"Propuesta para supermercados",e_sub:"Arquitectura II · FADU",v_sub:"Ampliación de una casa",
  stack:["AutoCAD","SketchUp","D5 Render","Revit (básico)","Excel","Dibujo a mano"],
  copy:"Copiar",copied:"¡Mail copiado!",tab_g:"Galería",tab_p:"Del plano al render",drag:"Arrastrá para ver el proceso",
@@ -166,7 +169,7 @@ Object.assign(T.es,{n_home:"Inicio",chip:"Estudiante de Arquitectura · FADU-UBA
 Object.assign(T.en,{n_home:"Home",chip:"Architecture student · FADU-UBA",hi:"Hi, I'm",say:"I design",rot:["retail spaces","single- and multi-family housing","public spaces","interiors","renders that tell stories"],
  tag:"I study Architecture at FADU and have spent seven years designing retail spaces. I draw, model and render spaces designed to make people want to stay.",
  see_all:"See projects",meet:"About me",mq_t:"Fresh off the drawing board",mq_h:"Hover to pause · click to open",
- p_h:"Selected <em>projects</em>",p_sub:"3 projects · 2025 — 2026",ab_h:"Neat, organised and <em>curious</em>.",open:"View",back:"All projects",prev:"← Previous",next:"Next →",
+ p_h:"Selected <em>projects</em>",p_sub:"3 projects · 2025 — 2026",ab_h:"Neat, organised and <em>meticulous</em>.",open:"View",back:"All projects",prev:"← Previous",next:"Next →",
  c_sub:"Supermarket concept",e_sub:"Architecture II · FADU",v_sub:"Extending a house",
  stack:["AutoCAD","SketchUp","D5 Render","Revit (basic)","Excel","Hand drawing"],
  copy:"Copy",copied:"Email copied!",tab_g:"Gallery",tab_p:"From plan to render",drag:"Drag to see the process",
@@ -239,14 +242,16 @@ function startAuto(){clearInterval(auto);auto=setInterval(()=>{if(route===curP?.
 
 let fly=null;
 function flyTo(){const f=fly;fly=null;if(!f)return;const tg=$("#slides");if(!tg)return;
-  const c=document.createElement("img");c.src=f.src;c.className="fly";document.body.appendChild(c);
-  const a=f.r;c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
-  requestAnimationFrame(()=>{const b=tg.getBoundingClientRect();
-    const an=c.animate([{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",borderRadius:"18px"},{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px",borderRadius:"24px"}],{duration:750,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
-    an.onfinish=()=>{c.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"}).onfinish=()=>c.remove()}})}
+  const a=f.r,b=tg.getBoundingClientRect(),rb=parseFloat(getComputedStyle(tg).borderTopLeftRadius)||0;
+  const c=document.createElement("div");c.className="fly";c.innerHTML=`<img src="${f.src}" alt="">`;document.body.appendChild(c);
+  c.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px;border-radius:${rb}px`;
+  // animate the clip box from the card's box to the viewer's box (both object-fit:cover, so the picture matches at both ends)
+  const k=[{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",borderRadius:f.rad+"px"},{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px",borderRadius:rb+"px"}];
+  const an=c.animate(k,{duration:780,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+  an.onfinish=()=>{c.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}).onfinish=()=>c.remove()}}
 function show(r,first){
   const [id,s]=r.split("/");let v=id===""?"home":byId[id]?"proj":id==="proyectos"||id==="sobre-mi"?id:"home";
-  const swap=()=>{
+  const swap=()=>{if(!fly)$("#v-proj").classList.remove("instant");
     if(v==="proj")renderProject(id,+s||0);
     document.querySelectorAll(".view").forEach(e=>{const on=e.id==="v-"+v;if(on&&e.classList.contains("on")&&v!=="proj")return;e.classList.remove("on");if(on){void e.offsetWidth;e.classList.add("on");e.scrollTop=0}});
     const navKey=v==="proj"?"proyectos":v==="home"?"":v;
@@ -255,7 +260,7 @@ function show(r,first){
     if(v==="sobre-mi"){setTimeout(()=>{$("#fil2").style.width=PC+"%"},300);setTimeout(countUp,350)}else $("#fil2").style.width="0";
   };
   if(first||matchMedia("(prefers-reduced-motion: reduce)").matches){fly=null;swap();return}
-  if(fly&&v==="proj"){swap();flyTo();return}fly=null;
+  if(fly&&v==="proj"){$("#v-proj").classList.add("instant");swap();flyTo();return}fly=null;
   const w=$(".wipe");w.style.background=v==="proj"?byId[id].a:"var(--navy)";
   w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(swap,380);
 }
@@ -306,7 +311,7 @@ document.addEventListener("click",e=>{
   const tb=e.target.closest("[data-tab]");if(tb){tab(tb.dataset.tab);return}
   const ps=e.target.closest("[data-ps]");if(ps){tweenProc(+ps.dataset.ps,700);return}
   const cp=e.target.closest("[data-copy]");if(cp){copyMail(cp.dataset.copy);return}
-  const to=e.target.closest("[data-to]");if(to){const im=to.querySelector("img");if(im&&byId[to.dataset.to]&&!matchMedia("(prefers-reduced-motion: reduce)").matches)fly={src:im.currentSrc||im.src,r:im.getBoundingClientRect()};const s=to.dataset.s;nav(to.dataset.to+(s&&+s?"/"+s:""));return}
+  const to=e.target.closest("[data-to]");if(to){const im=to.querySelector("img");if(im&&byId[to.dataset.to]&&!matchMedia("(prefers-reduced-motion: reduce)").matches)fly={src:im.currentSrc||im.src,r:im.parentElement.getBoundingClientRect(),rad:parseFloat(getComputedStyle(im.parentElement).borderTopLeftRadius)||0};const s=to.dataset.s;nav(to.dataset.to+(s&&+s?"/"+s:""));return}
   const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);return}
   const cv=e.target.closest("[data-cv]");if(cv){cv.dataset.cv==="dl"?downloadCv():openCv()}
 });
