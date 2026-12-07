@@ -163,14 +163,14 @@ Object.assign(T.en,{n_home:"Home",chip:"Architecture student · FADU-UBA",hi:"Hi
  stack:["AutoCAD","SketchUp","D5 Render","Revit (basic)","Excel","Hand drawing"]});
 
 const P=[
- {id:"cafeteria",n:"01",sh:{es:"Cafetería",en:"Café"},c:"var(--terra)",t:"i_t",s:"c_sub",meta:I.meta,lede:I.lede,
+ {id:"cafeteria",n:"01",sh:{es:"Cafetería",en:"Café"},c:"var(--terra-t)",a:"var(--terra)",t:"i_t",s:"c_sub",meta:I.meta,lede:I.lede,
   imgs:[I.main,["ims-render-1",{es:"Render en D5",en:"D5 render"}],["ims-modelo",{es:"Modelo en SketchUp",en:"SketchUp model"}],["ims-plano",{es:"Planta de equipamiento",en:"Fixture plan"},1]],
   ideas:{es:[["Layout","Ubicación del equipamiento y recorridos del cliente."],["Modelo 3D","El layout llevado a volumen en SketchUp."],["Render","Materiales y luz para mostrar la propuesta al cliente."]],
          en:[["Layout","Placing the fixtures and the customer's path."],["3D model","The layout turned into volume in SketchUp."],["Render","Materials and light to present the concept to the client."]]}},
- {id:"escuela",n:"02",sh:{es:"Escuela",en:"School"},c:"var(--lilac)",t:"e_t",s:"e_sub",meta:E.meta,lede:E.lede,
+ {id:"escuela",n:"02",sh:{es:"Escuela",en:"School"},c:"var(--slate-t)",a:"var(--slate)",t:"e_t",s:"e_sub",meta:E.meta,lede:E.lede,
   imgs:[E.main,E.mini,["escuela-axo1",{es:"Axonometría del conjunto",en:"Axonometric view"},1],E.plans[0].concat(1),E.plans[1].concat(1)],
   ideas:E.ideas},
- {id:"casa",n:"03",sh:{es:"Casa en el Bosque",en:"Woods House"},c:"var(--sage)",t:"v_t",s:"v_sub",meta:V.meta,lede:V.lede,imgs:[V.img].concat(V.gal),ideas:V.ideas}
+ {id:"casa",n:"03",sh:{es:"Casa en el Bosque",en:"Woods House"},c:"var(--olive-t)",a:"var(--olive)",t:"v_t",s:"v_sub",meta:V.meta,lede:V.lede,imgs:[V.img].concat(V.gal),ideas:V.ideas}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s);
@@ -180,20 +180,19 @@ function renderStatic(){
   const t=T[L];
   $("#rot").innerHTML=t.rot.map((w,i)=>`<b class="${i?"":"on"}">${esc(w)}</b>`).join("");
   $("#phT").innerHTML=t.p_h;$("#abT").innerHTML=t.ab_h;
-  const cs=["var(--mustard)","var(--sky)","var(--lilac)","var(--sage)","#f3c7b4","var(--paper2)"];
-  $("#stk").innerHTML=t.stack.map((s,i)=>`<span style="--c:${cs[i%cs.length]}">${esc(s)}</span>`).join("");
+    $("#stk").innerHTML=t.stack.map((s,i)=>`<span>${esc(s)}</span>`).join("");
   // marquee: interleave images from all projects
   const items=[];const mx=Math.max(...P.map(p=>p.imgs.length));
   for(let k=0;k<mx;k++)P.forEach(p=>{const im=p.imgs[k];if(im&&!im[2])items.push([p,k,im])});
-  const card=([p,k,im])=>`<button class="card" data-to="${p.id}" data-s="${k}" data-cur="${esc(t.open)}" style="--c:${p.c}"><img src="img/${im[0]}.jpg" alt="${esc(im[1][L])}" loading="lazy"><span class="tag">${esc(p.sh[L])}<small>${p.n}</small></span></button>`;
+  const card=([p,k,im])=>`<button class="card" data-to="${p.id}" data-s="${k}" data-cur="${esc(t.open)}" style="--c:${p.c}"><img src="img/${im[0]}.jpg" alt="${esc(t[p.t])} — ${esc(im[1][L])}" loading="lazy"></button>`;
   const h=items.map(card).join("");$("#track").innerHTML=h+h.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
-  $("#plist").innerHTML=P.map((p,i)=>`<button class="pc rv" data-to="${p.id}" data-cur="${esc(t.open)}" style="--c:${p.c};--r:${[-1.2,1,-.8][i]}deg;animation-delay:${.08+i*.08}s"><span class="im"><img src="img/${p.imgs[0][0]}.jpg" alt="" loading="lazy"></span><span class="tx"><span class="n">${p.n}</span><b>${esc(t[p.t])}</b><span>${esc(t[p.s])}</span></span><span class="go">↗</span></button>`).join("");
+  $("#plist").innerHTML=P.map((p,i)=>`<button class="pc rv" data-to="${p.id}" data-cur="${esc(t.open)}" style="--c:${p.c};--a:${p.a};--r:${[-1.2,1,-.8][i]}deg;animation-delay:${.08+i*.08}s"><span class="im"><img src="img/${p.imgs[0][0]}.jpg" alt="" loading="lazy"></span><span class="tx"><span class="n">${p.n}</span><b>${esc(t[p.t])}</b><span>${esc(t[p.s])}</span></span><span class="go">↗</span></button>`).join("");
 }
 function renderProject(id,s){
   const p=byId[id],t=T[L],i=P.indexOf(p),pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];curP=p;
   G=p.imgs.map(im=>({src:"img/"+im[0]+".jpg",cap:im[1][L],dr:!!im[2]}));
-  $("#v-proj").style.setProperty("--c",p.c);
-  $("#pd").innerHTML=`<div class="pd" style="--c:${p.c}">
+  $("#v-proj").style.setProperty("--c",p.c);$("#v-proj").style.setProperty("--a",p.a);
+  $("#pd").innerHTML=`<div class="pd" style="--c:${p.c};--a:${p.a}">
    <div class="info rv"><div class="top2"><button class="back" data-to="proyectos">← ${esc(t.back)}</button><span class="big-n">${p.n}</span></div>
     <h2>${esc(t[p.t])}</h2><p class="lede">${esc(p.lede[L])}</p>${meta(p.meta[L])}
     <ul class="ideas">${p.ideas[L].map(([h,x])=>`<li><b>${esc(h)}</b>${esc(x)}</li>`).join("")}</ul>
@@ -217,16 +216,16 @@ function show(r,first){
     document.querySelectorAll(".view").forEach(e=>{const on=e.id==="v-"+v;if(on&&e.classList.contains("on")&&v!=="proj")return;e.classList.remove("on");if(on){void e.offsetWidth;e.classList.add("on");e.scrollTop=0}});
     const navKey=v==="proj"?"proyectos":v==="home"?"":v;
     document.querySelectorAll(".nav [data-to]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.to===navKey)));
-    pill(v==="proj"?curP.c:"var(--ink)");route=id;cu.classList.remove("big");cu.textContent="";setTimeout(()=>pill(PCOL),700);
+    pill(v==="proj"?curP.a:"var(--ink)");route=id;cu.classList.remove("big");cu.textContent="";setTimeout(()=>pill(PCOL),700);
     if(v==="sobre-mi")setTimeout(()=>{$("#fil2").style.width=PC+"%"},300);else $("#fil2").style.width="0";
   };
   if(first||matchMedia("(prefers-reduced-motion: reduce)").matches){swap();return}
-  const w=$(".wipe");w.style.background=v==="proj"?byId[id].c:v==="sobre-mi"?"var(--sage)":v==="proyectos"?"var(--mustard)":"var(--terra)";
+  const w=$(".wipe");w.style.background=v==="proj"?byId[id].a:"var(--navy)";
   w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(swap,380);
 }
 function pill(c){PCOL=c;const a=document.querySelector('.nav [aria-current="true"]'),p=$(".nav .pill");
   if(!a){p.style.width="0";return}p.style.left=a.offsetLeft+"px";p.style.width=a.offsetWidth+"px";p.style.background=c||"var(--ink)";
-  a.style.color=c&&c!=="var(--ink)"?"var(--ink)":"";document.querySelectorAll(".nav [data-to]").forEach(b=>{if(b!==a)b.style.color=""})}
+  document.querySelectorAll(".nav [data-to]").forEach(b=>{if(b!==a)b.style.color=""})}
 function nav(to){const h="#"+to;if(location.hash===h||(to===""&&!location.hash))show(to);else location.hash=to}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 let PCOL=null;addEventListener("resize",()=>pill(PCOL));if(document.fonts)document.fonts.ready.then(()=>pill(PCOL));addEventListener("load",()=>pill(PCOL));
@@ -247,7 +246,7 @@ function setLang(l){
   L=l;document.documentElement.lang=l;try{localStorage.setItem("lang",l)}catch(e){}
   document.querySelectorAll("[data-i]").forEach(el=>{const v=T[l][el.dataset.i];if(typeof v==="string")el.textContent=v});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
-  renderStatic();career();if(curP&&route===curP.id)renderProject(curP.id,slide);requestAnimationFrame(()=>pill(route&&byId[route]?curP.c:null));
+  renderStatic();career();if(curP&&route===curP.id)renderProject(curP.id,slide);requestAnimationFrame(()=>pill(route&&byId[route]?curP.a:null));
 }
 
 // lightbox
