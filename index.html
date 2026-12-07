@@ -72,15 +72,19 @@
 
   <section class="view" id="v-sobre-mi" aria-label="Sobre mí">
     <div class="wrap ab">
-      <div class="ph-wrap rv"><div class="bg"></div><div class="bg2"></div><img src="img/gaston.jpg" alt="Gastón Moscarella" width="800" height="800"></div>
+      <div class="abl">
+        <div class="ph-wrap rv"><div class="bg"></div><div class="bg2"></div><img src="img/gaston.jpg" alt="Gastón Moscarella" width="600" height="600"></div>
+        <div class="seek rv" style="animation-delay:.2s"><h3 data-i="sk_t">Qué estoy buscando</h3><dl id="seek"></dl></div>
+      </div>
       <div>
         <p class="mono rv" data-i="ab_role">Estudiante de Arquitectura</p>
         <h2 class="rv" style="animation-delay:.06s" id="abT"></h2>
         <p class="big rv" style="animation-delay:.12s" data-i="ab_1"></p>
         <p class="rv" style="animation-delay:.18s" data-i="ab_2"></p>
-        <div class="stk rv" style="animation-delay:.24s" id="stk"></div>
+        <div class="stats rv" style="animation-delay:.22s" id="stats"></div>
+        <div class="stk rv" style="animation-delay:.26s" id="stk"></div>
         <div class="contact rv" style="animation-delay:.3s">
-          <a class="btn solid" href="mailto:gmoscarella315@gmail.com">✉ gmoscarella315@gmail.com</a>
+          <span class="mailg"><a class="btn solid" href="mailto:gmoscarella315@gmail.com">✉ gmoscarella315@gmail.com</a><button class="btn cp" data-copy="gmoscarella315@gmail.com" data-cur="⧉" aria-label="Copiar mail"><span data-i="copy">Copiar</span></button></span>
           <a class="btn" href="https://www.linkedin.com/in/gaston-moscarella" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="btn" href="https://www.instagram.com/arqmosca/" target="_blank" rel="noopener">@arqmosca ↗</a>
           <button class="btn" data-cv="dl"><span data-i="cv_dl">Descargar CV</span> ↓</button>
@@ -96,6 +100,7 @@
 </main>
 
 <div class="wipe" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="cur" aria-hidden="true"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
   <button class="x" aria-label="Cerrar">✕</button>
@@ -149,25 +154,33 @@ const I={
  steps:[["ims-plano",{es:"Planta de equipamiento",en:"Fixture plan"},"plano"],["ims-modelo",{es:"Modelo en SketchUp",en:"SketchUp model"},""],["ims-render-1",{es:"Render en D5",en:"D5 render"},""]]};
 
 
-Object.assign(T.es,{n_home:"Inicio",chip:"Estudiante de Arquitectura · FADU-UBA",hi:"Hola, soy",say:"Diseño",rot:["locales comerciales","viviendas unifamiliares y multifamiliares","espacios públicos"],
+Object.assign(T.es,{n_home:"Inicio",chip:"Estudiante de Arquitectura · FADU-UBA",hi:"Hola, soy",say:"Diseño",rot:["locales comerciales","viviendas unifamiliares y multifamiliares","espacios públicos","interiores","renders que cuentan"],
  tag:"Estudio Arquitectura en la FADU y hace siete años diseño locales comerciales. Dibujo, modelo y renderizo espacios pensados para que la gente quiera quedarse.",
  see_all:"Ver proyectos",meet:"Conoceme",mq_t:"Lo último en el tablero",mq_h:"Pasá el mouse para pausar · click para abrir",
  p_h:"Proyectos <em>elegidos</em>",p_sub:"3 proyectos · 2025 — 2026",ab_h:"Prolijo, ordenado y <em>curioso</em>.",open:"Ver",back:"Todos los proyectos",prev:"← Anterior",next:"Siguiente →",
  c_sub:"Propuesta para supermercados",e_sub:"Arquitectura II · FADU",v_sub:"Ampliación de una casa",
- stack:["AutoCAD","SketchUp","D5 Render","Revit (básico)","Excel","Dibujo a mano"]});
-Object.assign(T.en,{n_home:"Home",chip:"Architecture student · FADU-UBA",hi:"Hi, I'm",say:"I design",rot:["retail spaces","single- and multi-family housing","public spaces"],
+ stack:["AutoCAD","SketchUp","D5 Render","Revit (básico)","Excel","Dibujo a mano"],
+ copy:"Copiar",copied:"¡Mail copiado!",tab_g:"Galería",tab_p:"Del plano al render",drag:"Arrastrá para ver el proceso",
+ stats:[[7,"","años en layouts y propuestas"],[200,"+","propuestas por año"],[null,"AR + ↗","clientes en Argentina y del exterior"]],
+ sk_t:"Qué estoy buscando",seek:[["Puesto","Dibujante / proyectista, interiores o visualización 3D"],["Modalidad","Full time · presencial, híbrido o remoto"],["Zona","Zona Norte o CABA"],["Horario","Hasta las 18 h (estudio de noche)"]]});
+Object.assign(T.en,{n_home:"Home",chip:"Architecture student · FADU-UBA",hi:"Hi, I'm",say:"I design",rot:["retail spaces","single- and multi-family housing","public spaces","interiors","renders that tell stories"],
  tag:"I study Architecture at FADU and have spent seven years designing retail spaces. I draw, model and render spaces designed to make people want to stay.",
  see_all:"See projects",meet:"About me",mq_t:"Fresh off the drawing board",mq_h:"Hover to pause · click to open",
  p_h:"Selected <em>projects</em>",p_sub:"3 projects · 2025 — 2026",ab_h:"Neat, organised and <em>curious</em>.",open:"View",back:"All projects",prev:"← Previous",next:"Next →",
  c_sub:"Supermarket concept",e_sub:"Architecture II · FADU",v_sub:"Extending a house",
- stack:["AutoCAD","SketchUp","D5 Render","Revit (basic)","Excel","Hand drawing"]});
+ stack:["AutoCAD","SketchUp","D5 Render","Revit (basic)","Excel","Hand drawing"],
+ copy:"Copy",copied:"Email copied!",tab_g:"Gallery",tab_p:"From plan to render",drag:"Drag to see the process",
+ stats:[[7,"","years doing layouts and proposals"],[200,"+","proposals a year"],[null,"AR + ↗","clients in Argentina and abroad"]],
+ sk_t:"What I'm looking for",seek:[["Role","Draftsperson / designer, interiors or 3D visualisation"],["Setup","Full time · on-site, hybrid or remote"],["Area","Northern Buenos Aires or CABA"],["Hours","Until 6 pm (I study in the evenings)"]]});
 
 const P=[
  {id:"cafeteria",n:"01",sh:{es:"Cafetería",en:"Café"},c:"var(--terra-t)",a:"var(--terra)",t:"i_t",s:"c_sub",meta:I.meta,lede:I.lede,
+  proc:[["ims-plano",{es:"Plano",en:"Plan"},1],["ims-modelo",{es:"Modelo 3D",en:"3D model"},1],["ims-render-1",{es:"Render",en:"Render"}]],
   imgs:[I.main,["ims-render-1",{es:"Render en D5",en:"D5 render"}],["ims-modelo",{es:"Modelo en SketchUp",en:"SketchUp model"}],["ims-plano",{es:"Planta de equipamiento",en:"Fixture plan"},1]],
   ideas:{es:[["Layout","Ubicación del equipamiento y recorridos del cliente."],["Modelo 3D","El layout llevado a volumen en SketchUp."],["Render","Materiales y luz para mostrar la propuesta al cliente."]],
          en:[["Layout","Placing the fixtures and the customer's path."],["3D model","The layout turned into volume in SketchUp."],["Render","Materials and light to present the concept to the client."]]}},
  {id:"escuela",n:"02",sh:{es:"Escuela",en:"School"},c:"var(--slate-t)",a:"var(--slate)",t:"e_t",s:"e_sub",meta:E.meta,lede:E.lede,
+  proc:[["escuela-planta",{es:"Planta",en:"Plan"},1],["escuela-axo1",{es:"Axonometría",en:"Axonometric"}],["escuela-8",{es:"Render",en:"Render"}]],
   imgs:[E.main,E.mini,["escuela-axo1",{es:"Axonometría del conjunto",en:"Axonometric view"},1],E.plans[0].concat(1),E.plans[1].concat(1)],
   ideas:E.ideas},
  {id:"casa",n:"03",sh:{es:"Casa en el Bosque",en:"Woods House"},c:"var(--olive-t)",a:"var(--olive)",t:"v_t",s:"v_sub",meta:V.meta,lede:V.lede,imgs:[V.img].concat(V.gal),ideas:V.ideas}
@@ -180,7 +193,9 @@ function renderStatic(){
   const t=T[L];
   $("#rot").innerHTML=t.rot.map((w,i)=>`<b class="${i?"":"on"}">${esc(w)}</b>`).join("");
   $("#phT").innerHTML=t.p_h;$("#abT").innerHTML=t.ab_h;
-    $("#stk").innerHTML=t.stack.map((s,i)=>`<span>${esc(s)}</span>`).join("");
+    $("#stats").innerHTML=t.stats.map(([n,pre,l])=>`<div><b ${n!=null?`data-n="${n}" data-pre="${pre}"`:""}>${n!=null?pre+n:esc(pre)}</b><span>${esc(l)}</span></div>`).join("");
+  $("#seek").innerHTML=t.seek.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  $("#stk").innerHTML=t.stack.map((s,i)=>`<span>${esc(s)}</span>`).join("");
   // marquee: interleave images from all projects
   const items=[];const mx=Math.max(...P.map(p=>p.imgs.length));
   for(let k=0;k<mx;k++)P.forEach(p=>{const im=p.imgs[k];if(im&&!im[2])items.push([p,k,im])});
@@ -197,11 +212,24 @@ function renderProject(id,s){
     <h2>${esc(t[p.t])}</h2><p class="lede">${esc(p.lede[L])}</p>${meta(p.meta[L])}
     <ul class="ideas">${p.ideas[L].map(([h,x])=>`<li><b>${esc(h)}</b>${esc(x)}</li>`).join("")}</ul>
     <div class="pn"><button class="ghost" data-to="${pv.id}">${esc(t.prev)}</button><button data-to="${nx.id}">${esc(t.next)}</button></div></div>
-   <div class="stage rv" style="animation-delay:.1s"><div class="slides" id="slides">${G.map((g,k)=>`<figure class="${g.dr?"dr":""}" data-g="${k}" data-cur="+"><img src="${g.src}" alt="${esc(g.cap)}"${k?' loading="lazy"':""}><figcaption>${esc(g.cap)}</figcaption></figure>`).join("")}
+   <div class="stage rv${p.proc?" has-tabs":""}" style="animation-delay:.1s">${p.proc?`<div class="tabs" role="tablist"><button data-tab="g" aria-pressed="true">${esc(t.tab_g)}</button><button data-tab="p" aria-pressed="false">${esc(t.tab_p)} <span class="nw">✦</span></button></div>`:""}
+    ${p.proc?`<div class="proc" id="proc" hidden><div class="pimgs">${p.proc.map((im,k)=>`<figure class="${im[2]?"dr":""}"><img src="img/${im[0]}.jpg" alt="${esc(im[1][L])}" loading="lazy"></figure>`).join("")}</div>
+      <div class="pbar"><input type="range" id="pr" min="0" max="${p.proc.length-1}" step="0.01" value="0" aria-label="${esc(t.drag)}"><div class="plab">${p.proc.map((im,k)=>`<button data-ps="${k}">${esc(im[1][L])}</button>`).join("")}</div><span class="mono hint">${esc(t.drag)} ↔</span></div></div>`:""}
+    <div class="slides" id="slides">${G.map((g,k)=>`<figure class="${g.dr?"dr":""}" data-g="${k}" data-cur="+"><img src="${g.src}" alt="${esc(g.cap)}"${k?' loading="lazy"':""}><figcaption>${esc(g.cap)}</figcaption></figure>`).join("")}
      <span class="count" id="cnt"></span><div class="arrows"><button data-sl="-1" aria-label="Anterior">←</button><button data-sl="1" aria-label="Siguiente">→</button></div></div>
     <div class="thumbs">${G.map((g,k)=>`<button data-sk="${k}" aria-label="${esc(g.cap)}"><img src="${g.src}" alt="" loading="lazy"></button>`).join("")}</div></div></div>`;
   go(s||0);startAuto();
 }
+let procAnim=null;
+function setProc(v){const n=curP.proc.length-1;v=Math.max(0,Math.min(n,v));$("#pr").value=v;
+  document.querySelectorAll("#proc figure").forEach((f,i)=>{const o=Math.max(0,1-Math.abs(v-i));f.style.opacity=o;f.style.transform=`scale(${1.04-0.04*o})`});
+  document.querySelectorAll(".plab button").forEach((b,i)=>b.classList.toggle("on",Math.round(v)===i));
+  $("#pr").style.setProperty("--v",(v/n*100)+"%")}
+function tweenProc(to,ms){cancelAnimationFrame(procAnim);const from=+$("#pr").value,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setProc(from+(to-from)*e);if(k<1)procAnim=requestAnimationFrame(step)};procAnim=requestAnimationFrame(step)}
+function tab(m){const pr=$("#proc");if(!pr)return;const isP=m==="p";pr.hidden=!isP;$("#slides").hidden=isP;document.querySelector(".thumbs").style.display=isP?"none":"";
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===m)));
+  if(isP){setProc(0);setTimeout(()=>tweenProc(curP.proc.length-1,2600),350)}}
 function go(k){if(!G.length)return;slide=(k+G.length)%G.length;
   document.querySelectorAll("#slides figure").forEach((f,i)=>f.classList.toggle("on",i===slide));
   document.querySelectorAll(".thumbs button").forEach((b,i)=>b.setAttribute("aria-current",String(i===slide)));
@@ -209,6 +237,13 @@ function go(k){if(!G.length)return;slide=(k+G.length)%G.length;
   const tb=document.querySelectorAll(".thumbs button")[slide],tw=tb&&tb.parentNode;if(tw)tw.scrollTo({left:tb.offsetLeft-tw.clientWidth/2+tb.offsetWidth/2,behavior:"smooth"});}
 function startAuto(){clearInterval(auto);auto=setInterval(()=>{if(route===curP?.id&&!document.querySelector("#slides:hover")&&!$("#lb").classList.contains("on"))go(slide+1)},5200)}
 
+let fly=null;
+function flyTo(){const f=fly;fly=null;if(!f)return;const tg=$("#slides");if(!tg)return;
+  const c=document.createElement("img");c.src=f.src;c.className="fly";document.body.appendChild(c);
+  const a=f.r;c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;
+  requestAnimationFrame(()=>{const b=tg.getBoundingClientRect();
+    const an=c.animate([{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",borderRadius:"18px"},{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px",borderRadius:"24px"}],{duration:750,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+    an.onfinish=()=>{c.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"}).onfinish=()=>c.remove()}})}
 function show(r,first){
   const [id,s]=r.split("/");let v=id===""?"home":byId[id]?"proj":id==="proyectos"||id==="sobre-mi"?id:"home";
   const swap=()=>{
@@ -217,9 +252,10 @@ function show(r,first){
     const navKey=v==="proj"?"proyectos":v==="home"?"":v;
     document.querySelectorAll(".nav [data-to]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.to===navKey)));
     pill(v==="proj"?curP.a:"var(--ink)");route=id;cu.classList.remove("big");cu.textContent="";setTimeout(()=>pill(PCOL),700);
-    if(v==="sobre-mi")setTimeout(()=>{$("#fil2").style.width=PC+"%"},300);else $("#fil2").style.width="0";
+    if(v==="sobre-mi"){setTimeout(()=>{$("#fil2").style.width=PC+"%"},300);setTimeout(countUp,350)}else $("#fil2").style.width="0";
   };
-  if(first||matchMedia("(prefers-reduced-motion: reduce)").matches){swap();return}
+  if(first||matchMedia("(prefers-reduced-motion: reduce)").matches){fly=null;swap();return}
+  if(fly&&v==="proj"){swap();flyTo();return}fly=null;
   const w=$(".wipe");w.style.background=v==="proj"?byId[id].a:"var(--navy)";
   w.classList.remove("go");void w.offsetWidth;w.classList.add("go");setTimeout(swap,380);
 }
@@ -267,7 +303,10 @@ document.addEventListener("click",e=>{
   const sl=e.target.closest("[data-sl]");if(sl){go(slide+ +sl.dataset.sl);startAuto();return}
   const sk=e.target.closest("[data-sk]");if(sk){go(+sk.dataset.sk);startAuto();return}
   const g=e.target.closest("[data-g]");if(g){openLb(+g.dataset.g);return}
-  const to=e.target.closest("[data-to]");if(to){const s=to.dataset.s;nav(to.dataset.to+(s&&+s?"/"+s:""));return}
+  const tb=e.target.closest("[data-tab]");if(tb){tab(tb.dataset.tab);return}
+  const ps=e.target.closest("[data-ps]");if(ps){tweenProc(+ps.dataset.ps,700);return}
+  const cp=e.target.closest("[data-copy]");if(cp){copyMail(cp.dataset.copy);return}
+  const to=e.target.closest("[data-to]");if(to){const im=to.querySelector("img");if(im&&byId[to.dataset.to]&&!matchMedia("(prefers-reduced-motion: reduce)").matches)fly={src:im.currentSrc||im.src,r:im.getBoundingClientRect()};const s=to.dataset.s;nav(to.dataset.to+(s&&+s?"/"+s:""));return}
   const lg=e.target.closest("[data-lang]");if(lg){setLang(lg.dataset.lang);return}
   const cv=e.target.closest("[data-cv]");if(cv){cv.dataset.cv==="dl"?downloadCv():openCv()}
 });
@@ -280,6 +319,15 @@ const cu=$(".cur");let cx=-99,cy=-99,tx=-99,ty=-99;
 addEventListener("mousemove",e=>{cu.classList.add("live");tx=e.clientX;ty=e.clientY;const h=e.target.closest("[data-cur]");cu.classList.toggle("big",!!h);cu.textContent=h?h.dataset.cur:""});
 (function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 
+document.addEventListener("input",e=>{if(e.target.id==="pr"){cancelAnimationFrame(procAnim);setProc(+e.target.value)}});
+document.addEventListener("change",e=>{if(e.target.id==="pr")tweenProc(Math.round(+e.target.value),400)});
+async function copyMail(m){try{await navigator.clipboard.writeText(m)}catch(e){const ta=document.createElement("textarea");ta.value=m;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(_){}ta.remove()}
+  const t=$("#toast");t.textContent=T[L].copied;t.classList.remove("on");void t.offsetWidth;t.classList.add("on")}
+// count-up stats when About opens
+function countUp(){document.querySelectorAll("#stats b[data-n]").forEach(b=>{const n=+b.dataset.n,pre=b.dataset.pre,t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);b.textContent=pre+Math.round(n*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+// hero parallax
+const art=$(".art");addEventListener("mousemove",e=>{if(route!==""||!art)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;art.style.setProperty("--mx",x.toFixed(3));art.style.setProperty("--my",y.toFixed(3))});
 setLang(L);show(location.hash.slice(1),true);
 fetch("materias.json").then(r=>r.json()).then(j=>{M=j;career()}).catch(()=>{});
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dl=d}).catch(()=>{})}

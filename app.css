@@ -222,3 +222,58 @@ h1 .ln>span{display:inline-block}
 
 .mq .lbl{display:none}
 .cur{background:var(--terra)}
+
+/* about: left column, stats, seek */
+.abl{display:grid;gap:22px;justify-items:center}
+.seek{width:100%;max-width:340px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--terra)}
+.seek h3{margin:0 0 10px;font-size:18px;letter-spacing:-.01em}
+.seek dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13.5px;line-height:1.35}
+.seek dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.seek dd{margin:0;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px;max-width:640px}
+.stats div{border-top:2px solid var(--ink);padding-top:10px;display:grid;gap:2px}
+.stats b{font-size:clamp(30px,3vw,44px);line-height:1;letter-spacing:-.03em;font-weight:800;color:var(--terra)}
+.stats div:nth-child(2) b{color:var(--slate)}.stats div:nth-child(3) b{color:var(--olive)}
+.stats span{font-size:13.5px;color:#45464b;line-height:1.3}
+.mailg{display:inline-flex}
+.mailg .btn.solid{border-radius:999px 0 0 999px}
+.mailg .cp{border-radius:0 999px 999px 0;border-left:0;padding:13px 16px}
+.mailg .cp:hover,.mailg .btn.solid:hover{transform:none}
+.mailg .cp:hover{background:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;pointer-events:none}
+.toast.on{animation:toast 2.2s var(--ease) both}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,30px) scale(.9)}12%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,10px)}}
+
+/* fly transition */
+.fly{position:fixed;z-index:75;object-fit:cover;pointer-events:none;box-shadow:0 30px 60px -30px rgba(29,36,48,.5)}
+
+/* hero parallax (uses translate so it doesn't fight the float animation) */
+.art>*{transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+.art svg.ear{translate:calc(var(--mx,0)*-26px) calc(var(--my,0)*-26px)}
+.art .sun{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*14px)}
+.art .dot1{translate:calc(var(--mx,0)*48px) calc(var(--my,0)*48px)}
+.art .dot2{translate:calc(var(--mx,0)*-40px) calc(var(--my,0)*-40px)}
+
+/* project tabs + plan-to-render */
+.stage.has-tabs{grid-template-rows:auto minmax(0,1fr) auto}
+.tabs{display:flex;gap:6px}
+.tabs button{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid var(--line);background:#fff;transition:background .3s,color .3s,border-color .3s}
+.tabs button[aria-pressed=true]{background:var(--a);color:var(--paper);border-color:var(--a)}
+.tabs .nw{display:inline-block;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proc{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
+.proc[hidden],.slides[hidden]{display:none}
+.pimgs{position:relative;border-radius:24px;overflow:hidden;background:#fff;min-height:300px}
+.pimgs figure{position:absolute;inset:0;margin:0;opacity:0;will-change:opacity,transform}
+.pimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.pimgs figure.dr img{object-fit:contain;padding:14px}
+.pbar{display:grid;gap:8px}
+#pr{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--a) var(--v,0%),var(--paper2) var(--v,0%));outline-offset:6px;cursor:grab}
+#pr::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--paper);border:3px solid var(--a);box-shadow:0 4px 12px rgba(29,36,48,.25)}
+#pr::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--paper);border:3px solid var(--a)}
+.plab{display:flex;justify-content:space-between}
+.plab button{font-weight:700;font-size:14px;color:var(--mute);padding:4px 2px;transition:color .3s}
+.plab button.on{color:var(--a)}
+.pbar .hint{font-size:11.5px;color:var(--mute);justify-self:center}
+@media(max-width:980px){.pimgs{min-height:0;aspect-ratio:4/3}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.stats b{font-size:26px}.stats span{font-size:12px}.mailg .btn.solid{font-size:13px;padding:12px 14px}}
